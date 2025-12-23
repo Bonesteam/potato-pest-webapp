@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Класифікація шкідників картоплі</title>
+</head>
+<body>
+    <h1>Завантажте зображення шкідника</h1>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <input type="submit" value="Передбачити">
+    </form>
+
+    {% if pred_class %}
+        <h2>Передбачено: {{ pred_class }}</h2>
+        <p>Ймовірність: {{ prob|round(4) }}</p>
+    {% endif %}
+</body>
+</html>
